@@ -7,11 +7,11 @@ import communityRoutes from './server/routes/community.ts';
 import customOrderRoutes from './server/routes/customOrders.ts';
 import orderRoutes from './server/routes/orders.ts';
 import productRoutes from './server/routes/products.ts';
-import {getStore} from './server/db.ts';
+import {getDbStatus, initStore} from './server/db.ts';
 
 async function startServer() {
-  // Initialize persistent store on boot
-  getStore();
+  // Initialize persistent store on boot (Neon Postgres if DATABASE_URL is set, else local JSON)
+  await initStore();
 
   const app = express();
   const PORT = Number(process.env.PORT) || 3000;
@@ -23,7 +23,13 @@ async function startServer() {
   });
 
   app.get('/api/health', (_req, res) => {
-    res.json({ok: true, service: 'gulabidupatta-api'});
+    const db = getDbStatus();
+    res.json({
+      ok: true,
+      service: 'gulabidupatta-api',
+      storage: db.mode,
+      ...(db.warning ? {dbWarning: db.warning} : {}),
+    });
   });
 
   app.use('/api/auth', authRoutes);
