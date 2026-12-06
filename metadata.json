@@ -1,0 +1,6 @@
+{
+  "name": "GulabiDupatta — Handmade Baby Boutique",
+  "description": "Karachi handmade cotton baby frocks, jhablay, shalwar kameez, and festive sets for ages 1 to 5, with custom design orders, customer accounts, and admin management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

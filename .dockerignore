@@ -1,0 +1,7 @@
+node_modules
+dist
+data
+.git
+.aistudio
+.env
+npm-debug.log*

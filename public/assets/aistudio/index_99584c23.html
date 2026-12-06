@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HomeBoutique – Handmade Baby Frocks & Jhablay | Karachi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="toast-container"></div>
+
+<!-- ── HEADER ── -->
+<header>
+  <div class="header-inner">
+    <a class="logo" onclick="goTo('home')">
+      <span class="logo-icon">🌸</span> Home Boutique
+    </a>
+    <nav id="main-nav">
+      <a onclick="goTo('home');closeMobile()" class="active" data-nav="home">Home</a>
+      <a onclick="goTo('shop');closeMobile()" data-nav="shop">Shop</a>
+      <a onclick="goTo('custom');closeMobile()" data-nav="custom">Custom Order</a>
+      <a onclick="goTo('about');closeMobile()" data-nav="about">About</a>
+      <a onclick="openOrders();closeMobile()" data-nav="orders">My Orders</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" onclick="goTo('shop');document.getElementById('search-input').focus()" title="Search">🔍</button>
+      <button class="icon-btn" onclick="toggleWishlist()" title="Wishlist" id="wish-btn">❤️</button>
+      <button class="icon-btn" onclick="openCart()" title="Cart" id="cart-icon-btn">
+        🛒<span class="cart-badge" id="cart-count">0</span>
+      </button>
+      <div class="hamburger" id="hbg" onclick="toggleMobile()"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+</header>
+
+<!-- ── HERO ── -->
+<section id="home">
+  <div class="hero-blob1"></div><div class="hero-blob2"></div><div class="hero-blob3"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">✨ Karachi ki apni pehchaan – handmade baby clothes</div>
+    <h1 class="hero-title">
+      Pyari <em>frock</em>,<br>hawadaar <em>jhabla</em>,<br>Mamta ka pyaar.
+    </h1>
+    <p class="hero-desc">Ek ek kapra Ammi ke haathon se bana hua — cotton, safe, aur sirf 1 se 5 saal kay bachiyon kay liye.</p>
+    <div class="hero-btns">
+      <button class="btn btn-primary" onclick="goTo('shop')">🛍️ Abhi Dekho</button>
+      <button class="btn btn-outline" onclick="goTo('custom')">🎨 Custom Order</button>
+      <button class="btn btn-wa" onclick="directWhatsApp()">💬 WhatsApp Order</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">500+</div><div class="stat-label">Khush Aamadan</div></div>
+      <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Haath ka Kaam</div></div>
+      <div class="stat"><div class="stat-num">⭐ 4.9</div><div class="stat-label">Rating</div></div>
+      <div class="stat"><div class="stat-num">Karachi</div><div class="stat-label">Same-Day Possible</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TRUST BAR ── -->
+<div class="trust-bar">
+  <div class="trust-inner">
+    <div class="trust-item"><span>🚚</span><span>Karachi mein free delivery Rs 2000+</span></div>
+    <div class="trust-item"><span>💵</span><span>Half payment advance</span></div>
+    <div class="trust-item"><span>🔄</span><span>7 din return guarantee</span></div>
+    <div class="trust-item"><span>🧵</span><span>100% cotton – safe for babies</span></div>
+    <div class="trust-item"><span>💬</span><span>WhatsApp: 0345-2667310</span></div>
+  </div> 
+</div>
+
+<!-- ── CATEGORIES ── -->
+<section id="categories">
+  <div class="container">
+    <div style="text-align:center">
+      <div class="badge badge-rose">Browse karein</div>
+      <h2 class="section-title" style="margin-top:10px">Summer Collection 2026-27</h2>
+      <p class="section-sub">1 se 5 saal ki bachchiyon ke liye — light, cool aur pyari dresses</p>
+    </div>
+    <div class="cats-grid" id="cats-grid"></div>
+  </div>
+</section>
+
+<!-- ── SHOP ── -->
+<section id="shop">
+  <div class="container">
+    <div class="shop-top">
+      <div>
+        <h2 class="section-title">Tamam Products</h2>
+        <p class="section-sub" id="products-count">Loading…</p>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <div class="search-bar">
+          <span>🔍</span>
+          <input type="text" id="search-input" placeholder="Frock, jhabla, kurta…" oninput="filterProducts()">
+        </div>
+        <select class="sort-select" id="sort-select" onchange="filterProducts()">
+          <option value="default">Sort karein</option>
+          <option value="low">Qeemat: Kam se Zyada</option>
+          <option value="high">Qeemat: Zyada se Kam</option>
+          <option value="rating">Best Rated</option>
+          <option value="newest">Naye Pehle</option>
+        </select>
+      </div>
+    </div>
+    <div class="filter-bar" id="filter-bar"></div>
+    <div class="products-grid" id="products-grid"></div>
+  </div>
+</section>
+
+<!-- ── CUSTOM ORDER ── -->
+<section id="custom">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:36px">
+      <div class="badge badge-mint">Apni marzi ka design</div>
+      <h2 class="section-title" style="margin-top:10px">Custom Design Order</h2>
+      <p class="section-sub">Jo dil chahe — Ammi bana degi. Apna design batao, hum banayenge!</p>
+    </div>
+    <div class="custom-box">
+      <div class="custom-feats">
+        <div class="cf"><div class="icon">🎨</div><h4>Apna Design</h4><p>Sketch ya idea batao — Ammi tayyar karengi.</p></div>
+        <div class="cf"><div class="icon">🌸</div><h4>Color Choose Karo</h4><p>Gulabi, safed, ferozi — jo chahiye.</p></div>
+        <div class="cf"><div class="icon">📐</div><h4>Custom Size</h4><p>1 se 5 saal — koi bhi size, perfect fit.</p></div>
+        <div class="cf"><div class="icon">🎁</div><h4>Gift Wrap</h4><p>Gift bhejne ke liye khubsoorat packing.</p></div>
+      </div>
+      <form id="custom-form" onsubmit="submitCustomOrder(event)">
+        <div class="form-grid">
+          <div class="fg"><label>Aapka Naam *</label><input type="text" id="c-name" required placeholder="Jaise Sara Bibi"></div>
+          <div class="fg"><label>Phone / WhatsApp *</label><input type="tel" id="c-phone" required placeholder="03XXXXXXXXX"></div>
+          <div class="fg"><label>Email Address</label><input type="email" id="c-email" placeholder="optional@email.com"></div>
+          <div class="fg"><label>Bachy ki Umar *</label>
+            <select id="c-size" required>
+              <option value="">Select karein…</option>
+              <option>1 saal</option><option>2 saal</option><option>3 saal</option>
+              <option>4 saal</option><option>5 saal</option>
+            </select>
+          </div>
+          <div class="fg"><label>Dress Type *</label>
+            <select id="c-type" required>
+              <option value="">Select karein…</option>
+              <option>Frock (Party/Casual)</option>
+              <option>Jhabla</option><option>Shalwar Kameez</option>
+              <option>Sharara Set</option><option>Ghaghra Choli</option>
+              <option>Kurta Shalwar</option><option>Other (neeche likhein)</option>
+            </select>
+          </div>
+          <div class="fg"><label>Color(s) *</label><input type="text" id="c-color" required placeholder="Jaise: Gulabi, safed, ferozi"></div>
+          <div class="fg full"><label>Design ki Tafsilat *</label>
+            <textarea id="c-desc" required placeholder="Apna design detail mein batao — embroidery, gota, lace, buttons waghera. Jitna detail utna behtar!"></textarea>
+          </div>
+          <div class="fg"><label>Delivery City *</label><input type="text" id="c-city" required placeholder="Karachi, Lahore…"></div>
+          <div class="fg"><label>Budget (PKR)</label>
+            <select id="c-budget">
+              <option>Rs 800 – 1,500</option><option>Rs 1,500 – 3,000</option>
+              <option>Rs 3,000 – 5,000</option><option>Rs 5,000+</option>
+            </select>
+          </div>
+          <div class="fg full"><label>Reference Image link (optional)</label>
+            <input type="text" id="c-imgurl" placeholder="Image ka link paste karein ya upar describe karein">
+          </div>
+        </div>
+        <div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap">
+          <button type="submit" class="btn btn-primary" style="flex:1;justify-content:center">🎀 Order Submit Karein</button>
+          <button type="button" class="btn btn-wa" style="flex:1;justify-content:center" onclick="customWhatsApp()">💬 WhatsApp pe Batao</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ── ABOUT ── -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img-wrap">
+        <div class="about-img">🧶<div class="about-float1">✨ 20+ Saal ka Tajurba</div></div>
+      </div>
+      <div>
+        <div class="badge badge-rose">Hamari Kahani</div>
+        <h2 class="section-title" style="margin-top:12px">Ammi ke haath,<br>aapki bachchi ki muskaan.</h2>
+        <p style="color:var(--muted);margin-top:14px;font-size:15px;line-height:1.8">Ek ek kapra Ammi ke haathon se bana hua. 20+ saal ka kaam, sirf aapke bachiyon ke liye. Karachi se poori Pakistan mein bhej rahe hain — factory ka koi kaam nahi, sirf haath ka kaam.</p>
+        <ul class="about-list">
+          <li>100% haath se bana — machine nahi</li>
+          <li>Soft, pure cotton — baby kay liye safe</li>
+          <li>Koi harmful chemicals nahi</li>
+          <li>Pakistan-wide delivery</li>
+          <li>Custom size & design har waqt welcome</li>
+          <li>Cash on Delivery — bilkul easy</li>
+        </ul>
+        <div style="margin-top:26px;display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn btn-primary" onclick="goTo('shop')">🛍️ Shop Karein</button>
+          <button class="btn btn-wa" onclick="directWhatsApp()">💬 WhatsApp Karein</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TESTIMONIALS ── -->
+<section id="testimonials">
+  <div class="container">
+    <div style="text-align:center">
+      <div class="badge badge-mint">Reviews</div>
+      <h2 class="section-title" style="margin-top:10px">Mammaon ki awaazein 💕</h2>
+    </div>
+    <div class="test-grid">
+      <div class="test-card"><div class="test-stars">★★★★★</div><p class="test-text">"Meri beti ki 2nd birthday ke liye party frock mangwai — bilkul wahi mila jo chaahti thi! Quality laajawaab hai."</p><div class="test-author"><div class="author-av">FA</div><div><div class="author-name">Fatima Azeem</div><div class="author-loc">Karachi, DHA</div></div></div></div>
+      <div class="test-card"><div class="test-stars">★★★★★</div><p class="test-text">"Eid ke liye sharara set order kiya tha — itna sundar aaya! Packing bhi beautiful thi. Shukriya GulabiDupatta!"</p><div class="test-author"><div class="author-av">SR</div><div><div class="author-name">Sara Raza</div><div class="author-loc">Karachi, Gulshan</div></div></div></div>
+      <div class="test-card"><div class="test-stars">★★★★★</div><p class="test-text">"Jhabla itna soft tha ke meri 1 saal ki bachchi ne poora din pehna. Custom color bhi bilkul sahi dia. Must buy!"</p><div class="test-author"><div class="author-av">MK</div><div><div class="author-name">Mariam Khan</div><div class="author-loc">Lahore</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── NEWSLETTER ── -->
+<section id="newsletter">
+  <div class="container">
+    <div class="badge" style="background:rgba(255,255,255,.2);color:#fff;margin-bottom:12px">📧 Updates pao</div>
+    <h2 class="section-title">Naye designs sabse pehle aapke paas.</h2>
+    <p class="section-sub">Eid, summer aur festive collections ki news seedha inbox mein.</p>
+    <form class="nl-form" onsubmit="subNewsletter(event)">
+      <input type="email" id="nl-email" placeholder="Email address likhein" required>
+      <button type="submit">Subscribe 🌸</button>
+    </form>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">🌸 GulabiDupatta</div>
+        <p class="footer-tagline">Karachi ki apni handmade baby clothes shop. Haath se bana, dil se diya.</p>
+        <div class="socials">
+          <a class="social-a" href="#" title="Facebook">📘</a>
+          <a class="social-a" href="#" title="Instagram">📷</a>
+          <a class="social-a" onclick="directWhatsApp()" title="WhatsApp">💬</a>
+        </div>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a onclick="goTo('home')">Home</a></li>
+          <li><a onclick="goTo('shop')">Shop</a></li>
+          <li><a onclick="goTo('custom')">Custom Order</a></li>
+          <li><a onclick="goTo('about')">About Us</a></li>
+          <li><a onclick="openOrders()">My Orders</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Categories</h4>
+        <ul class="footer-links" id="footer-cats"></ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul class="footer-links">
+          <li>📱 03452667310</li>
+          <li>📧 muhammadbehjat369@gmail.com</li>
+          <li>📍 Karachi, Pakistan</li>
+          <li><a onclick="directWhatsApp()">💬 WhatsApp pe Baat Karein</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2024 GulabiDupatta. Made with ❤️ in Karachi.</div>
+      <div>Cash on Delivery · EasyPaisa · JazzCash · Bank Transfer</div>
+    </div>
+  </div>
+</footer>
+
+<!-- ── CART SIDEBAR ── -->
+<div id="cart-overlay" onclick="closeCart()"></div>
+<aside id="cart-sidebar" role="dialog" aria-label="Shopping Cart">
+  <div class="cart-header">
+    <h2>🛒 Aapka Cart</h2>
+    <button class="close-btn" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cart-items-el"></div>
+  <div class="cart-footer" id="cart-footer-el"></div>
+</aside>
+
+<!-- ── PRODUCT MODAL ── -->
+<div id="modal-overlay" onclick="closeModal(event)">
+  <div class="modal" id="product-modal"></div>
+</div>
+
+<!-- ── ORDER MODAL ── -->
+<div id="order-modal-overlay" onclick="closeOrderModal(event)">
+  <div id="order-modal"></div>
+</div>
+
+<!-- ── MY ORDERS MODAL ── -->
+<div id="orders-modal" onclick="closeOrders(event)">
+  <div class="orders-box">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:22px">
+      <h2 style="font-family:var(--font-head);font-size:22px">📦 Mere Orders</h2>
+      <button class="close-btn" onclick="closeOrders(null,true)">✕</button>
+    </div>
+    <div id="orders-list"></div>
+  </div>
+</div>
+
+<!-- ── FLOAT BUTTONS ── -->
+<button id="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Upar jao">↑</button>
+<button id="wa-float" onclick="directWhatsApp()" title="WhatsApp pe order karein">💬</button>
+
+sript.js file is linked here -->
+<script src="script.js"></script>
+</body>
+</html>
