@@ -15,6 +15,7 @@ const router = Router();
 const INITIAL_OWNER_EMAILS = new Set([
   'hafizm.behjat2008@gmail.com',
   'muhammadbehjat369@gmail.com',
+  'admin@homeboutique.pk',
   'admin@gulabidupatta.pk',
 ]);
 

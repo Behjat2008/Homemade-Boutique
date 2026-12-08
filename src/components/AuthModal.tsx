@@ -138,7 +138,7 @@ export function AuthModal({onEnterAdmin}: AuthModalProps) {
         address: regAddress,
         password: regPassword,
       });
-      notify(`Welcome to GulabiDupatta, ${created.name}!`, 'success');
+      notify(`Welcome to HomeBoutique, ${created.name}!`, 'success');
       closeAuthModal();
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : 'Registration failed.');

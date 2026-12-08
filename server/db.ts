@@ -20,7 +20,7 @@ const STORE_PATH = path.join(DATA_DIR, 'store.json');
 
 export function createDefaultSiteSettings(): SiteSettingsRecord {
   return {
-    brandName: 'GulabiDupatta',
+    brandName: 'HomeBoutique',
     tagline:
       'Karachi ki apni handmade baby clothes boutique. Haath se bana, dil se diya.',
     phone: '0345-2667310',
@@ -28,7 +28,7 @@ export function createDefaultSiteSettings(): SiteSettingsRecord {
     email: 'muhammadbehjat369@gmail.com',
     location: 'Karachi, Pakistan',
     paymentSummary: 'Cash on Delivery · EasyPaisa · JazzCash · Bank Transfer',
-    copyrightText: 'GulabiDupatta · Handmade Babywear Karachi',
+    copyrightText: 'HomeBoutique · Handmade Babywear Karachi',
   };
 }
 
@@ -301,7 +301,7 @@ function createInitialData(): StoreData {
         author: 'Sara Raza',
         city: 'Karachi, Gulshan',
         rating: 5,
-        text: 'Eid ke liye sharara set order kiya tha — itna sundar aaya! Packing bhi beautiful thi. Shukriya GulabiDupatta!',
+        text: 'Eid ke liye sharara set order kiya tha — itna sundar aaya! Packing bhi beautiful thi. Shukriya HomeBoutique!',
         createdAt: now,
       },
       {
@@ -623,6 +623,19 @@ async function seedPgIfEmpty(client: PoolClient): Promise<void> {
       initial.siteSettings.paymentSummary,
       initial.siteSettings.copyrightText,
     ],
+  );
+
+  // Migrate legacy default GulabiDupatta brand strings if still unmodified
+  await client.query(
+    `UPDATE site_settings
+     SET brand_name = CASE WHEN brand_name = 'GulabiDupatta' THEN 'HomeBoutique' ELSE brand_name END,
+         copyright_text = CASE WHEN copyright_text = 'GulabiDupatta · Handmade Babywear Karachi' THEN 'HomeBoutique · Handmade Babywear Karachi' ELSE copyright_text END
+     WHERE id = 1`,
+  );
+  await client.query(
+    `UPDATE reviews
+     SET text = 'Eid ke liye sharara set order kiya tha — itna sundar aaya! Packing bhi beautiful thi. Shukriya HomeBoutique!'
+     WHERE id = 'rev-2' AND text LIKE '%Shukriya GulabiDupatta!%'`,
   );
 }
 
@@ -1108,8 +1121,28 @@ function ensureJsonStore(): StoreData {
   try {
     const raw = fs.readFileSync(STORE_PATH, 'utf8');
     const parsed = JSON.parse(raw) as StoreData;
+    let changed = false;
     if (!parsed.siteSettings) {
       parsed.siteSettings = createDefaultSiteSettings();
+      changed = true;
+    } else {
+      if (parsed.siteSettings.brandName === 'GulabiDupatta') {
+        parsed.siteSettings.brandName = 'HomeBoutique';
+        changed = true;
+      }
+      if (parsed.siteSettings.copyrightText === 'GulabiDupatta · Handmade Babywear Karachi') {
+        parsed.siteSettings.copyrightText = 'HomeBoutique · Handmade Babywear Karachi';
+        changed = true;
+      }
+    }
+    if (Array.isArray(parsed.reviews)) {
+      const rev2 = parsed.reviews.find((r) => r.id === 'rev-2');
+      if (rev2 && rev2.text.includes('Shukriya GulabiDupatta!')) {
+        rev2.text = rev2.text.replace('Shukriya GulabiDupatta!', 'Shukriya HomeBoutique!');
+        changed = true;
+      }
+    }
+    if (changed) {
       writeJsonAtomic(parsed);
     }
     cachedJsonStore = parsed;

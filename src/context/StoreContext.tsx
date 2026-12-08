@@ -60,7 +60,7 @@ const WISH_STORAGE_KEY = 'gd_wish_v2';
 const GUEST_ORDERS_KEY = 'gd_guest_orders_v2';
 
 const DEFAULT_SITE_SETTINGS: SiteSettings = {
-  brandName: 'GulabiDupatta',
+  brandName: 'HomeBoutique',
   tagline:
     'Karachi ki apni handmade baby clothes boutique. Haath se bana, dil se diya.',
   phone: '0345-2667310',
@@ -68,7 +68,7 @@ const DEFAULT_SITE_SETTINGS: SiteSettings = {
   email: 'muhammadbehjat369@gmail.com',
   location: 'Karachi, Pakistan',
   paymentSummary: 'Cash on Delivery · EasyPaisa · JazzCash · Bank Transfer',
-  copyrightText: 'GulabiDupatta · Handmade Babywear Karachi',
+  copyrightText: 'HomeBoutique · Handmade Babywear Karachi',
 };
 
 export function StoreProvider({children}: {children: ReactNode}) {

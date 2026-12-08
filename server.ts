@@ -19,14 +19,14 @@ async function startServer() {
   app.use(express.json({limit: '1mb'}));
 
   app.get('/health', (_req, res) => {
-    res.status(200).json({ok: true, service: 'gulabidupatta-api'});
+    res.status(200).json({ok: true, service: 'homeboutique-api'});
   });
 
   app.get('/api/health', (_req, res) => {
     const db = getDbStatus();
     res.json({
       ok: true,
-      service: 'gulabidupatta-api',
+      service: 'homeboutique-api',
       storage: db.mode,
       ...(db.warning ? {dbWarning: db.warning} : {}),
     });
@@ -60,7 +60,7 @@ async function startServer() {
   }
 
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`GulabiDupatta server running on http://0.0.0.0:${PORT}`);
+    console.log(`HomeBoutique server running on http://0.0.0.0:${PORT}`);
   });
 }
 

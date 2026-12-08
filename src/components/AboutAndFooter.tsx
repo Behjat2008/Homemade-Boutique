@@ -18,7 +18,7 @@ const TESTIMONIALS = [
   {
     name: 'Sara Raza',
     loc: 'Karachi, Gulshan',
-    text: 'Eid ke liye sharara set order kiya tha — itna sundar aaya! Packing bhi beautiful thi. Shukriya GulabiDupatta!',
+    text: 'Eid ke liye sharara set order kiya tha — itna sundar aaya! Packing bhi beautiful thi. Shukriya HomeBoutique!',
   },
   {
     name: 'Mariam Khan',

@@ -13,7 +13,7 @@ export function buildWhatsAppUrl(
 
 export function getDirectWhatsAppUrl(whatsappNumber = WHATSAPP_NUMBER): string {
   return buildWhatsAppUrl(
-    'Assalam o Alaikum! GulabiDupatta se baby clothes ke baare mein jaanna chahta/chahti hoon.',
+    'Assalam o Alaikum! HomeBoutique se baby clothes ke baare mein jaanna chahta/chahti hoon.',
     whatsappNumber,
   );
 }
@@ -25,7 +25,7 @@ export function getCartWhatsAppUrl(
   const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
   const shipping = subtotal >= 2000 ? 0 : 200;
   const total = subtotal + shipping;
-  let msg = `*GulabiDupatta — Cart Order*\n\n`;
+  let msg = `*HomeBoutique — Cart Order*\n\n`;
   cart.forEach((i) => {
     msg += `- ${i.name} (Size: ${i.size}) x ${i.qty} = Rs ${(i.price * i.qty).toLocaleString()}\n`;
   });
@@ -43,7 +43,7 @@ export function getProductWhatsAppUrl(
   whatsappNumber = WHATSAPP_NUMBER,
 ): string {
   const msg =
-    `*GulabiDupatta — Direct Order*\n\n` +
+    `*HomeBoutique — Direct Order*\n\n` +
     `- *${productName}*\n` +
     `- Size: ${size}\n` +
     `- Price: Rs ${price.toLocaleString()}\n\n` +
@@ -55,7 +55,7 @@ export function getOrderWhatsAppUrl(
   order: Order,
   whatsappNumber = WHATSAPP_NUMBER,
 ): string {
-  let msg = `*GulabiDupatta — Order #${order.id}*\n\n`;
+  let msg = `*HomeBoutique — Order #${order.id}*\n\n`;
   msg += `Naam: ${order.name}\n`;
   msg += `Phone: ${order.phone}\n`;
   msg += `City: ${order.city}\n`;
@@ -87,7 +87,7 @@ export function getCustomWhatsAppUrl(
   whatsappNumber = WHATSAPP_NUMBER,
 ): string {
   const msg =
-    `*GulabiDupatta — Custom Design Order*\n\n` +
+    `*HomeBoutique — Custom Design Order*\n\n` +
     `Naam: ${data.name || 'Customer'}\n` +
     `Dress Type: ${data.type || 'Dress'}\n` +
     `Size (Umar): ${data.size || '-'}\n` +

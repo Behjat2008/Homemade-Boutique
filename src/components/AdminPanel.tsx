@@ -658,7 +658,7 @@ export function AdminPanel({onBackToStore}: AdminPanelProps) {
                               </select>
                               <a
                                 href={buildWhatsAppUrl(
-                                  `Assalam o Alaikum ${o.name}! Your GulabiDupatta order #${o.id} status is now: *${o.status}*.`,
+                                  `Assalam o Alaikum ${o.name}! Your HomeBoutique order #${o.id} status is now: *${o.status}*.`,
                                   siteSettings.whatsappNumber,
                                 )}
                                 target="_blank"
@@ -739,7 +739,7 @@ export function AdminPanel({onBackToStore}: AdminPanelProps) {
                             </div>
                             <a
                               href={buildWhatsAppUrl(
-                                `Assalam o Alaikum ${c.name}! Regarding your custom ${c.type} (${c.size}) request #${c.id} at GulabiDupatta...`,
+                                `Assalam o Alaikum ${c.name}! Regarding your custom ${c.type} (${c.size}) request #${c.id} at HomeBoutique...`,
                                 siteSettings.whatsappNumber,
                               )}
                               target="_blank"
